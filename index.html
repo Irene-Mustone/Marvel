@@ -2,10 +2,10 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Marvel Tracker</title>
-<meta name="claude:search" content="Tracker di film e serie TV Marvel (MCU, X-Men Fox, Sony Spider-Man e Venom, Netflix). Si filtra per importanza, tipo, universo e stato, si ordina per uscita o cronologia e si spuntano i titoli già visti. Pulsante che suggerisce il prossimo da guardare.">
+<title>Marvel &amp; DC Tracker</title>
+<meta name="claude:search" content="Tracker di film e serie TV Marvel e DC (MCU, DCEU, DCU, Batman, X-Men Fox, Sony Spider-Man e Venom, Netflix). Si filtra per importanza, tipo, universo e stato, si ordina per uscita o cronologia e si spuntano i titoli già visti. Pulsante che suggerisce il prossimo da guardare.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16181d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marvel"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#16181d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Marvel DC"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{color-scheme:dark;--bg:#16181d;--sf:#1f232b;--sf2:#2a2f39;--ln:#363c48;--tx:#ecebe6;--mu:#a2a7b3;--ac:#8fd0b0;--ac2:#f0b86e;--bad:#e46f6f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -48,13 +48,13 @@ button{cursor:pointer;min-height:44px}
 </head>
 <body>
 <div class="wrap">
-<header><h1>Marvel Tracker</h1><button class="b-oggi" onclick="nextUp()">Cosa guardo ora?</button></header>
+<header><h1>Marvel &amp; DC Tracker</h1><button class="b-oggi" onclick="nextUp()">Cosa guardo ora?</button></header>
 <aside class="side"><details open><summary>Filtri</summary><div style="display:grid;gap:12px;margin-top:10px">
 <div><div class="pg"><i id="bar"></i></div><div class="meta" id="cnt" style="margin-top:4px"></div></div>
 <input id="q" type="search" placeholder="Cerca un titolo">
 <div><div class="meta">Importanza</div><div class="chips" data-g="i"><button class="chip" data-v="3">Essenziali</button><button class="chip" data-v="2">+ Consigliati</button><button class="chip" data-v="1">Tutto</button></div></div>
 <div><div class="meta">Tipo</div><div class="chips" data-g="k"><button class="chip" data-v="">Tutto</button><button class="chip" data-v="F">Film</button><button class="chip" data-v="S">Serie</button></div></div>
-<div><div class="meta">Universo</div><div class="chips" data-g="u"><button class="chip" data-v="M">MCU</button><button class="chip" data-v="X">X-Men</button><button class="chip" data-v="S">Sony</button><button class="chip" data-v="N">Netflix</button></div></div>
+<div><div class="meta">Franchise</div><div class="chips" data-g="r"><button class="chip" data-v="m">Marvel</button><button class="chip" data-v="d">DC</button></div></div><div><div class="meta">Universo</div><div class="chips" data-g="u"><button class="chip" data-v="M" data-r="m">MCU</button><button class="chip" data-v="X" data-r="m">X-Men</button><button class="chip" data-v="S" data-r="m">Sony</button><button class="chip" data-v="N" data-r="m">Netflix</button><button class="chip" data-v="A" data-r="m">ABC/Hulu</button><button class="chip" data-v="L" data-r="m">Legacy</button><button class="chip" data-v="C" data-r="d">Superman</button><button class="chip" data-v="E" data-r="d">DCEU</button><button class="chip" data-v="U" data-r="d">DCU</button><button class="chip" data-v="B" data-r="d">Batman</button><button class="chip" data-v="D" data-r="d">DC altri</button></div></div>
 <div><div class="meta">Stato</div><div class="chips" data-g="s"><button class="chip" data-v="">Tutto</button><button class="chip" data-v="n">Da vedere</button><button class="chip" data-v="y">Visti</button></div></div>
 <div><div class="meta">Ordine</div><div class="chips" data-g="o"><button class="chip" data-v="y">Per uscita</button><button class="chip" data-v="c">Cronologico</button></div></div>
 <div class="meta">La lista dei visti è salvata solo su questo telefono e browser. Date e ordine cronologico sono indicativi.</div>
@@ -85,7 +85,8 @@ Thor: Ragnarok|F|2017|M|3|19
 Ant-Man and the Wasp|F|2018|M|1|20
 Avengers: Infinity War|F|2018|M|3|21
 Avengers: Endgame|F|2019|M|3|22
-Loki|S|2021|M|3|23
+Loki: Stagione 1|S|2021|M|3|23
+Loki: Stagione 2|S|2023|M|3|42.5
 What If…?|S|2021|M|1|24
 WandaVision|S|2021|M|3|25
 The Falcon and the Winter Soldier|S|2021|M|3|26
@@ -150,12 +151,74 @@ Jessica Jones|S|2015|N|1
 Luke Cage|S|2016|N|1
 Iron Fist|S|2017|N|1
 The Defenders|S|2017|N|1
-The Punisher|S|2017|N|1`;
+The Punisher|S|2017|N|1
+Agent Carter|S|2015|A|1|1.5
+Agents of S.H.I.E.L.D.|S|2013|A|1
+Inhumans|S|2017|A|1
+Runaways|S|2017|A|1
+Cloak & Dagger|S|2018|A|1
+Helstrom|S|2020|A|1
+Spider-Man: Far From Home|F|2019|M|3|22.5
+Avengers: Secret Wars (2027)|F|2027|M|3|100
+Blade|F|1998|L|1
+Blade II|F|2002|L|1
+Blade: Trinity|F|2004|L|1
+Daredevil (2003)|F|2003|L|1
+Elektra|F|2005|L|1
+I Fantastici 4|F|2005|L|1
+I Fantastici 4 e Silver Surfer|F|2007|L|1
+Fant4stic|F|2015|L|1
+Superman (1978)|F|1978|C|2
+Superman II|F|1980|C|2
+Superman III|F|1983|C|1
+Superman IV|F|1987|C|1
+Superman Returns|F|2006|C|1
+L’uomo d’acciaio|F|2013|E|3
+Batman v Superman: Dawn of Justice|F|2016|E|3
+Suicide Squad|F|2016|E|2
+Wonder Woman|F|2017|E|2
+Zack Snyder’s Justice League|F|2021|E|3
+Aquaman|F|2018|E|2
+Shazam!|F|2019|E|2
+Birds of Prey e la fantasmagorica rinascita di Harley Quinn|F|2020|E|1
+Wonder Woman 1984|F|2020|E|1
+The Suicide Squad|F|2021|E|2
+Peacemaker: Stagione 1|S|2022|E|2
+Black Adam|F|2022|E|1
+Shazam! Furia degli dei|F|2023|E|1
+The Flash|F|2023|E|2
+Blue Beetle|F|2023|E|1
+Aquaman e il regno perduto|F|2023|E|1
+Creature Commandos|S|2024|U|2
+Superman (2025)|F|2025|U|3
+Peacemaker: Stagione 2|S|2025|U|2
+Supergirl (2026)|F|2026|U|3
+Clayface|F|2026|U|2
+Man of Tomorrow (2027)|F|2027|U|3
+Batman (1989)|F|1989|B|2
+Batman - Il ritorno|F|1992|B|2
+Batman Forever|F|1995|B|1
+Batman & Robin|F|1997|B|1
+Batman Begins|F|2005|B|3
+Il cavaliere oscuro|F|2008|B|3
+Il cavaliere oscuro - Il ritorno|F|2012|B|3
+The Batman|F|2022|B|3
+The Penguin|S|2024|B|2
+Supergirl (1984)|F|1984|D|1
+Catwoman|F|2004|D|1
+Va per vendetta|F|2005|D|1
+Constantine|F|2005|D|1
+Watchmen|F|2009|D|1
+Lanterna Verde|F|2011|D|1
+Joker|F|2019|D|2
+Joker: Folie à Deux|F|2024|D|1
+Justice League (2017)|F|2017|D|1`;
 const D=RAW.split("\n").map(l=>{const[t,k,y,u,i,c]=l.split("|");return{t,k,y:+y,u,i:+i,c:c?+c:1000+ +y}});
-const UN={M:"MCU",X:"X-Men",S:"Sony",N:"Netflix"};
+const BR=u=>"MXSNAL".includes(u)?"m":"d";const UN={M:"MCU",X:"X-Men",S:"Sony",N:"Netflix",A:"ABC/Hulu",L:"Legacy",C:"Superman",E:"DCEU",U:"DCU",B:"Batman",D:"DC altri"};
 let seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem("mvl-seen")||"[]"))}catch(e){}
-const F={i:3,k:"",u:new Set(["M","X","S","N"]),s:"",o:"y"};
+if(seen.has("Loki")){seen.delete("Loki");seen.add("Loki: Stagione 1")}
+const F={i:3,k:"",u:new Set(["M","X","S","N","A","L","C","E","U","B","D"]),r:new Set(["m","d"]),s:"",o:"y"};
 let hl=null,R=[];
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/"/g,"&quot;");
@@ -163,7 +226,7 @@ function save(){try{localStorage.setItem("mvl-seen",JSON.stringify([...seen]))}c
 function card(d){return `<div class="card ${seen.has(d.t)?"seen":""}" data-t="${esc(d.t)}"><div class="ck">${seen.has(d.t)?"✓":""}</div><div><h3>${d.t}</h3><div class="meta">${d.k==="F"?"Film":"Serie"} · ${d.y}</div><span class="tag">${UN[d.u]}</span>${d.i===3?'<span class="tag hot">essenziale</span>':d.i===2?'<span class="tag ad">consigliato</span>':""}</div></div>`}
 function render(){
   const q=$("q").value.trim().toLowerCase();
-  R=D.filter(d=>d.i>=F.i&&(!F.k||d.k===F.k)&&F.u.has(d.u)&&(!F.s||(F.s==="y")===seen.has(d.t))&&(!q||d.t.toLowerCase().includes(q)));
+  R=D.filter(d=>d.i>=F.i&&(!F.k||d.k===F.k)&&F.u.has(d.u)&&F.r.has(BR(d.u))&&(!F.s||(F.s==="y")===seen.has(d.t))&&(!q||d.t.toLowerCase().includes(q)));
   R.sort(F.o==="c"?(a,b)=>a.c-b.c||a.y-b.y:(a,b)=>a.y-b.y||a.c-b.c);
   const n=R.filter(d=>seen.has(d.t)).length;
   $("bar").style.width=(R.length?n/R.length*100:0)+"%";
@@ -171,13 +234,13 @@ function render(){
   let h="";
   if(hl){h=`<div class="next"><div class="meta">Prossimo da guardare</div><h3>${hl.t}</h3><div class="meta">${hl.k==="F"?"Film":"Serie"} · ${hl.y} · ${UN[hl.u]}</div><div class="row"><button class="pri" data-a="seen">Segnato come visto</button><button data-a="close">Chiudi</button></div></div>`}
   $("list").innerHTML=h+(R.length?R.map(card).join(""):`<div class="empty">Nessun titolo con questi filtri.</div>`);
-  document.querySelectorAll(".chips").forEach(g=>{const k=g.dataset.g;g.querySelectorAll(".chip").forEach(b=>{const v=b.dataset.v;b.classList.toggle("on",k==="u"?F.u.has(v):String(F[k])===v)})});
+  document.querySelectorAll(".chips").forEach(g=>{const k=g.dataset.g;g.querySelectorAll(".chip").forEach(b=>{const v=b.dataset.v;b.classList.toggle("on",k==="u"?F.u.has(v):k==="r"?F.r.has(v):String(F[k])===v);b.hidden=b.dataset.r?!F.r.has(b.dataset.r):false})});
 }
 function nextUp(){hl=R.find(d=>!seen.has(d.t))||null;if(!hl){$("cnt").textContent="Hai visto tutto in questa vista!"}else{render();window.scrollTo({top:0,behavior:"smooth"})}}
 document.querySelectorAll(".chips").forEach(g=>g.addEventListener("click",e=>{
   const b=e.target.closest(".chip");if(!b)return;
   const k=g.dataset.g,v=b.dataset.v;
-  if(k==="u"){F.u.has(v)?F.u.delete(v):F.u.add(v)}else F[k]=k==="i"?+v:v;
+  if(k==="u"||k==="r"){const S=F[k];S.has(v)?S.delete(v):S.add(v)}else F[k]=k==="i"?+v:v;
   hl=null;render();
 }));
 $("list").addEventListener("click",e=>{
